@@ -1,50 +1,44 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+Sync Impact Report:
+- Version change: N/A -> 1.0.0
+- Modified principles: N/A (new constitution)
+- Added sections: All sections
+- Removed sections: N/A
+- Templates requiring updates: 
+  - .specify/templates/plan-template.md ✅ updated
+  - .specify/templates/spec-template.md ⚠ pending review
+  - .specify/templates/tasks-template.md ⚠ pending review
+- Follow-up TODOs: None
+-->
+# Boomcat Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Turn-Based Gameplay
+All game actions occur in distinct turns where players take sequential actions; Each turn has a clear start and end state; Players must complete their designated action (such as drawing a card) before the turn can end.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Card Draw Mechanics
+Each turn, players must draw a card from the deck as a core game action; The draw action is mandatory unless specifically bypassed by card effects like Skip or Pass.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Target Designation
+Cards requiring targeting must clearly specify valid targets; Players must designate specific targets when playing targeted cards; Targeting follows game-defined rules and restrictions.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Round Structure
+Gameplay occurs in rounds with each player taking one turn per round; Rounds continue until a win condition is met; Player actions within rounds follow the established turn order.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Game State Management
+The game state must be consistently tracked including deck order, player hands, and active effects; Game state is updated immediately after each action and before the next player's turn.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Card Effect Handling
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Card effects modify the standard turn-based flow according to their specific rules; Effects like Skip, Reverse, Pass-On, and Double-Pass modify the turn order or number of draws; Effects must be resolved completely before resuming normal turn flow.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Player Actions
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Players must select and play cards during their turn according to game rules; Players may use optional actions like Lookahead, Peek, or Shuffle before drawing; Players cannot take additional actions beyond what is permitted by played cards.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Game logic follows traditional turn-based card game patterns; All implementations must preserve turn-based flow, card drawing, target designation, and round progression; Changes to core mechanics require explicit approval and testing.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-10-25 | **Last Amended**: 2025-10-25

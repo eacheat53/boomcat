@@ -1,0 +1,109 @@
+/* src/renderer/styles/components.css - Common component styles */
+
+.game-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+}
+
+.game-info {
+  display: flex;
+  gap: 20px;
+}
+
+.player-hand {
+  padding: 15px;
+  background-color: #e0e0e0;
+  border-top: 2px solid #ccc;
+}
+
+.player-hand h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.game-controls {
+  padding: 15px;
+  background-color: #d0d0d0;
+  border-top: 2px solid #bbb;
+  text-align: center;
+}
+
+.game-controls.waiting {
+  background-color: #ffffcc;
+}
+
+.game-controls.game-over {
+  background-color: #ffcccc;
+}
+
+.target-selection {
+  margin-bottom: 15px;
+}
+
+.target-selection label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.action-buttons button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.action-buttons button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.action-buttons button:not(:disabled) {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.action-buttons button:not(:disabled):hover {
+  background-color: #45a049;
+}
+
+.start-game-btn {
+  padding: 12px 24px;
+  font-size: 18px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.start-game-btn:hover {
+  background-color: #1976D2;
+}

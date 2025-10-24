@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Card Game</title>
+  <link rel="stylesheet" href="./src/renderer/styles/components.css">
+  <link rel="stylesheet" href="./src/renderer/styles/game.css">
+</head>
+<body>
+  <div id="root"></div>
+  <!-- Preload script is essential for Electron to expose API to renderer -->
+  <script src="./dist/src/preload/index.js"></script>
+  <!-- In a real implementation, we'd have a compiled bundle here -->
+  <div style="padding: 20px; text-align: center; font-family: Arial, sans-serif;">
+    <h1>Local Card Game</h1>
+    <p>The game is built and ready to run!</p>
+    <p>To run the full Electron application:</p>
+    <ol>
+      <li>Make sure you have X11 forwarding configured in WSL or are using WSLg</li>
+      <li>Run: npm start</li>
+    </ol>
+    <p>Alternatively, see the web demo at <a href="./web-demo.html">web-demo.html</a> for game functionality demonstration</p>
+  </div>
+</body>
+</html>

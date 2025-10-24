@@ -1,0 +1,103 @@
+/* src/renderer/styles/game.css - Game board specific styles */
+
+.game-board {
+  flex: 1;
+  display: grid;
+  grid-template-areas: 
+    "top-player top-player top-player"
+    "left-player center right-player" 
+    "bottom-player bottom-player bottom-player";
+  grid-template-rows: 15% 70% 15%;
+  grid-template-columns: 20% 60% 20%;
+  gap: 10px;
+  padding: 10px;
+  background-color: #228B22; /* Green felt-like background */
+}
+
+.center-area {
+  grid-area: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.deck-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+  min-width: 100px;
+}
+
+.deck-count {
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.deck-pile {
+  font-size: 48px;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.played-cards-area {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 8px;
+  min-width: 100px;
+  text-align: center;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.player-areas {
+  display: contents;
+}
+
+.player-position {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.player-position.position-0 {
+  grid-area: top-player;
+}
+
+.player-position.position-1 {
+  grid-area: right-player;
+}
+
+.player-position.position-2 {
+  grid-area: bottom-player;
+}
+
+.player-position.position-3 {
+  grid-area: left-player;
+}
+
+.player-info {
+  text-align: center;
+}
+
+.player-name {
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0 0 5px 0;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+.player-cards-count {
+  font-size: 16px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}

@@ -1,0 +1,96 @@
+/* src/renderer/components/Card.css - Card component styles */
+
+.card {
+  width: 80px;
+  height: 120px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background: white;
+  position: relative;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card.selected {
+  border: 3px solid #4CAF50;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.card-visible {
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+}
+
+.card-name {
+  font-size: 12px;
+  font-weight: bold;
+  margin: 0 0 5px 0;
+  text-align: center;
+  height: 20px;
+  overflow: hidden;
+}
+
+.card-type {
+  font-size: 10px;
+  color: #666;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.card-description {
+  font-size: 8px;
+  color: #333;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+}
+
+.card-hidden {
+  background: linear-gradient(135deg, #1a237e, #4a148c);
+}
+
+.card-back {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back-pattern {
+  color: white;
+  font-size: 24px;
+}
+
+/* Card type specific styling */
+.card-type-bomb {
+  border-color: #f44336;
+}
+
+.card-type-defuse {
+  border-color: #4CAF50;
+}
+
+.card-type-skip {
+  border-color: #FF9800;
+}
+
+.card-type-peek {
+  border-color: #2196F3;
+}
+
+.card-type-demand {
+  border-color: #9C27B0;
+}

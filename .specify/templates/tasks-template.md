@@ -62,10 +62,10 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
+- [ ] T004 Setup game state management system
+- [ ] T005 [P] Implement turn-based flow controller
+- [ ] T006 [P] Create card deck and management system
+- [ ] T007 Create base models/entities that all stories depend on (Player, Card, Turn)
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
 

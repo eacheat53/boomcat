@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Card Game - Web Version</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #228B22;
+      color: white;
+    }
+    
+    .game-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .game-board {
+      background-color: #1a5c1a;
+      border: 4px solid #5d4037;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px auto;
+      position: relative;
+      height: 500px;
+    }
+    
+    .player-position {
+      position: absolute;
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 8px;
+      min-width: 150px;
+    }
+    
+    .top-player { top: 10px; left: 50%; transform: translateX(-50%); }
+    .right-player { top: 50%; right: 10px; transform: translateY(-50%); }
+    .bottom-player { bottom: 10px; left: 50%; transform: translateX(-50%); }
+    .left-player { top: 50%; left: 10px; transform: translateY(-50%); }
+    
+    .center-area {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 30px;
+    }
+    
+    .deck-area, .played-cards-area {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 15px;
+      border-radius: 8px;
+      min-width: 100px;
+    }
+    
+    .player-hand {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #333;
+      border-radius: 8px;
+    }
+    
+    .card {
+      display: inline-block;
+      width: 80px;
+      height: 120px;
+      background: white;
+      border: 2px solid #333;
+      border-radius: 8px;
+      margin: 5px;
+      color: #333;
+      text-align: center;
+      vertical-align: top;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    
+    .card-name {
+      font-weight: bold;
+      font-size: 12px;
+      margin: 5px 0;
+    }
+    
+    .card-type {
+      font-size: 10px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+    
+    .card-description {
+      font-size: 8px;
+    }
+    
+    .controls {
+      margin-top: 20px;
+    }
+    
+    .controls button {
+      margin: 5px;
+      padding: 10px 15px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    
+    .controls button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+    
+    .game-info {
+      margin: 10px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Local Card Game - Web Demo</h1>
+    
+    <div class="game-info">
+      Current Player: <span id="current-player">Player 1</span> | 
+      Round: <span id="round-number">1</span> | 
+      Visibility: <span id="visibility-mode">Private</span>
+    </div>
+    
+    <div class="game-board">
+      <div class="player-position top-player">
+        <div>Player 2</div>
+        <div>Cards: 5</div>
+      </div>
+      
+      <div class="player-position right-player">
+        <div>Player 3</div>
+        <div>Cards: 4</div>
+      </div>
+      
+      <div class="player-position bottom-player">
+        <div>Player 4</div>
+        <div>Cards: 6</div>
+      </div>
+      
+      <div class="player-position left-player">
+        <div>Player 1 (You)</div>
+        <div>Cards: 4</div>
+      </div>
+      
+      <div class="center-area">
+        <div class="deck-area">
+          <div>Deck</div>
+          <div>25 cards</div>
+        </div>
+        <div class="played-cards-area">
+          <div>Played Cards</div>
+          <div>Bomb</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="player-hand">
+      <h3>Your Cards</h3>
+      <div class="hand-cards">
+        <div class="card" onclick="selectCard(this)">
+          <div class="card-name">Defuse</div>
+          <div class="card-type">defuse</div>
+          <div class="card-description">Defuse bomb</div>
+        </div>
+        <div class="card" onclick="selectCard(this)">
+          <div class="card-name">Skip</div>
+          <div class="card-type">skip</div>
+          <div class="card-description">Skip turn</div>
+        </div>
+        <div class="card" onclick="selectCard(this)">
+          <div class="card-name">Attack</div>
+          <div class="card-type">attack</div>
+          <div class="card-description">Force extra turns</div>
+        </div>
+        <div class="card" onclick="selectCard(this)">
+          <div class="card-name">Favor</div>
+          <div class="card-type">favor</div>
+          <div class="card-description">Force action</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="controls">
+      <h3>Game Actions</h3>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button onclick="playSelectedCard()" style="min-width: 120px; background-color: #ff9800;">出牌 (Play)</button>
+        <button onclick="drawCard()" style="min-width: 120px; background-color: #4CAF50;">摸牌 (Draw)</button>
+        <button onclick="endTurn()" style="min-width: 120px; background-color: #2196F3;">结束回合 (End Turn)</button>
+        <button onclick="toggleVisibility()" style="min-width: 120px; background-color: #9C27B0;">切换可见性 (Toggle)</button>
+        <button onclick="showGameRules()" style="min-width: 120px; background-color: #607D8B;">查看规则 (Rules)</button>
+      </div>
+    </div>
+    
+    <div id="game-status" style="margin-top:20px; font-weight:bold; color: #ffeb3b;"></div>
+  </div>
+
+  <script>
+    let selectedCard = null;
+    let visibilityMode = false; // false = private, true = all visible
+    let currentPlayer = 1;
+    
+    function selectCard(cardElement) {
+      // Remove selection from other cards
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.border = '2px solid #333';
+      });
+      
+      // Select this card
+      cardElement.style.border = '3px solid #4CAF50';
+      selectedCard = cardElement;
+    }
+    
+    function playSelectedCard() {
+      if (!selectedCard) {
+        alert('请先选择一张牌！');
+        return;
+      }
+      
+      const cardName = selectedCard.querySelector('.card-name').textContent;
+      document.getElementById('game-status').textContent = `出牌: ${cardName}`;
+      
+      // 从手牌中移除这张牌
+      selectedCard.remove();
+      selectedCard = null;
+      
+      // 重置卡牌选择
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.border = '2px solid #333';
+      });
+    }
+    
+    function endTurn() {
+      currentPlayer = (currentPlayer % 4) + 1;
+      document.getElementById('current-player').textContent = `玩家 ${currentPlayer}`;
+      document.getElementById('game-status').textContent = `轮到玩家 ${currentPlayer} 的回合`;
+    }
+    
+    function drawCard() {
+      const hand = document.querySelector('.hand-cards');
+      const newCard = document.createElement('div');
+      newCard.className = 'card';
+      newCard.onclick = function() { selectCard(this); };
+      newCard.innerHTML = `
+        <div class="card-name">随机卡牌</div>
+        <div class="card-type">random</div>
+        <div class="card-description">新卡牌</div>
+      `;
+      hand.appendChild(newCard);
+      document.getElementById('game-status').textContent = '摸到了一张新卡牌';
+    }
+    
+    function toggleVisibility() {
+      visibilityMode = !visibilityMode;
+      document.getElementById('visibility-mode').textContent = visibilityMode ? '全部可见' : '私密模式';
+      document.getElementById('game-status').textContent = `可见性模式: ${visibilityMode ? '全部可见' : '私密模式'}`;
+    }
+    
+    // 初始化
+    document.getElementById('game-status').textContent = '游戏开始！玩家 1 的回合';
+  </script>
+</body>
+</html>

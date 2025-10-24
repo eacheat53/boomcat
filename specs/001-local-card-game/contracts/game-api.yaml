@@ -1,0 +1,130 @@
+# Game API Contracts: Local Card Game
+
+## Game Management Endpoints
+
+### Create New Game
+- **Endpoint**: `POST /api/game/new`
+- **Description**: Initializes a new game with 4 players
+- **Request Body**:
+  ```json
+  {
+    "playerNames": ["string", "string", "string", "string"],
+    "globalVisibility": "boolean (default: false)"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "gameId": "string",
+    "gameState": "GameState object",
+    "currentPlayer": "Player object"
+  }
+  ```
+
+### Join Game (Local)
+- **Endpoint**: `POST /api/game/{gameId}/join`
+- **Description**: Local player joins the game with their name
+- **Request Body**:
+  ```json
+  {
+    "playerName": "string"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "playerId": "string",
+    "playerPosition": "number"
+  }
+  ```
+
+## Player Action Endpoints
+
+### Draw Card
+- **Endpoint**: `POST /api/game/{gameId}/player/{playerId}/draw`
+- **Description**: Draw a card from the deck during player's turn
+- **Response**:
+  ```json
+  {
+    "cardDrawn": "Card object",
+    "updatedGameState": "GameState object"
+  }
+  ```
+
+### Play Card
+- **Endpoint**: `POST /api/game/{gameId}/player/{playerId}/play`
+- **Description**: Play a card from player's hand
+- **Request Body**:
+  ```json
+  {
+    "cardId": "string",
+    "targetPlayerId": "string (optional)",
+    "positionInDeck": "number (for bomb placement, optional)"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "success": "boolean",
+    "message": "string",
+    "updatedGameState": "GameState object"
+  }
+  ```
+
+### End Turn
+- **Endpoint**: `POST /api/game/{gameId}/player/{playerId}/end-turn`
+- **Description**: End current player's turn, advance to next player
+- **Response**:
+  ```json
+  {
+    "nextPlayerId": "string",
+    "updatedGameState": "GameState object"
+  }
+  ```
+
+## Game State Endpoints
+
+### Get Game State
+- **Endpoint**: `GET /api/game/{gameId}/state`
+- **Description**: Retrieve current game state
+- **Response**:
+  ```json
+  {
+    "gameState": "GameState object",
+    "playerView": "Limited view based on playerId and globalVisibility setting"
+  }
+  ```
+
+### Update Game Settings
+- **Endpoint**: `PUT /api/game/{gameId}/settings`
+- **Description**: Update global game settings like visibility
+- **Request Body**:
+  ```json
+  {
+    "globalVisibility": "boolean"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "updatedSettings": "object"
+  }
+  ```
+
+## Timeout Endpoints
+
+### Set Timeout Configuration
+- **Endpoint**: `PUT /api/game/{gameId}/timeout-config`
+- **Description**: Configure timeout duration (for development/modification)
+- **Request Body**:
+  ```json
+  {
+    "timeoutDuration": "number (in seconds, default: 20)"
+  }
+  ```
+- **Response**:
+  ```json
+  {
+    "config": "TimeoutConfig object"
+  }
+  ```

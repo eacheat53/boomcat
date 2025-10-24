@@ -31,7 +31,13 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+1. **Turn-Based Gameplay**: Does the implementation maintain clear turn-based flow with defined start/end states?
+2. **Card Draw Mechanics**: Are card drawing mechanics properly implemented according to game rules?
+3. **Target Designation**: Do targeted cards clearly specify and validate targets according to game rules?
+4. **Round Structure**: Does the implementation maintain proper round structure and turn ordering?
+5. **Game State Management**: Is game state consistently tracked and updated after each action?
+6. **Card Effect Handling**: Are card effects properly implemented and resolved before resuming normal flow?
+7. **Player Actions**: Do player actions follow defined rules and restrictions?
 
 ## Project Structure
 
